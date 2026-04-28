@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Portfolio</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+<div id="app">
+
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow custom-navbar">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home">Dhita Olivia</a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Buka menu navigasi"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About Me</a></li>
+          <li class="nav-item"><a class="nav-link" href="#certificates">Certificates</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section id="home" class="vh-100 d-flex align-items-center bg-light">
+    <div class="container">
+      <div class="row align-items-center">
+
+        <div class="col-md-6">
+          <h1 class="fw-bold display-4 hero-title">
+            Helloo ⋆⭒˚.⋆
+            <br>
+            <span class="hero-name">I'm {{ name }}</span>
+          </h1>
+
+          <p class="text-muted">
+            Saya adalah mahasiswa aktif Program Studi Sistem Informasi Fakultas Teknik Universitas Mulawarman.
+          </p>
+
+          <a href="#about" class="btn hero-btn mt-3">Explore More</a>
+        </div>
+
+        <div class="col-md-6 text-center">
+          <div class="image-wrapper">
+            <img
+              src="images/profile.jpg"
+              class="img-fluid hero-img"
+              alt="Foto profil Dhita Olivia"
+            >
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about-section py-5">
+    <div class="container">
+
+      <div class="about-title text-center mb-4">
+        <h2 class="fw-bold mb-0">About Me 𐀪⭑.ᐟ</h2>
+      </div>
+
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-7">
+
+          <div class="about-card about-card-denim p-4 p-lg-5 mb-4">
+            <h4 class="fw-bold mb-3">Tentang Saya</h4>
+            <p class="mb-0 about-text">
+              {{ description }}
+            </p>
+          </div>
+
+          <div class="about-card about-card-seashell p-4 p-lg-5">
+            <h4 class="fw-bold text-center mb-4">Skills</h4>
+
+            <div v-for="soft in softSkills" :key="soft.name" class="mb-3">
+              <div class="d-flex justify-content-between small fw-semibold">
+                <span>{{ soft.name }}</span>
+                <span>{{ soft.level }}%</span>
+              </div>
+
+              <div class="progress about-progress mt-2">
+                <div
+                  class="progress-bar about-progress-bar"
+                  :style="{ width: soft.level + '%' }"
+                  role="progressbar"
+                  :aria-valuenow="soft.level"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  :aria-label="'Skill ' + soft.name + ' ' + soft.level + ' persen'"
+                ></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="about-card about-card-seashell p-4 p-lg-5 h-100">
+            <h3 class="text-center fw-bold mb-4">Pengalaman</h3>
+
+            <div class="timeline">
+              <div class="timeline-item" v-for="(exp, i) in experiences" :key="i">
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-content">
+                  <div class="d-flex flex-wrap justify-content-between gap-2">
+                    <div class="fw-bold">{{ exp.title }}</div>
+                    <div class="small text-muted">{{ exp.year }}</div>
+                  </div>
+
+                  <div class="small text-muted mb-2">{{ exp.role }}</div>
+                  <div class="small" v-if="exp.desc">{{ exp.desc }}</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="certificates" class="py-5 bg-light">
+    <div class="container">
+
+      <div class="about-title text-center mb-4">
+        <h2 class="fw-bold mb-0">CERTIFICATES</h2>
+      </div>
+
+      <p class="text-center text-muted mb-5">
+        Beberapa sertifikat keikutsertaan saya dalam berbagai kegiatan
+      </p>
+
+      <div class="row g-4 cert-grid">
+        <div
+          class="col-12 col-md-6 col-lg-4 d-flex"
+          v-for="cert in certificates"
+          :key="cert.title"
+        >
+          <div
+            class="cert-tile shadow-sm w-100"
+            role="button"
+            tabindex="0"
+            :aria-label="'Lihat sertifikat ' + cert.title"
+            data-bs-toggle="modal"
+            data-bs-target="#certModal"
+            @click="openCert(cert)"
+            @keydown.enter="openCert(cert)"
+          >
+            <img
+              :src="cert.img"
+              class="cert-img"
+              :alt="'Sertifikat ' + cert.title"
+            >
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div
+      class="modal fade"
+      id="certModal"
+      tabindex="-1"
+      aria-labelledby="certModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+
+          <div class="modal-header">
+            <div>
+              <h5 class="modal-title mb-0" id="certModalTitle">
+                {{ selectedCert.title }}
+              </h5>
+              <small class="text-muted">
+                {{ selectedCert.issuer }} • {{ selectedCert.year }}
+              </small>
+            </div>
+
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Tutup modal sertifikat"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="text-center">
+              <img
+                :src="selectedCert.img"
+                class="img-fluid cert-full"
+                :alt="'Preview sertifikat ' + selectedCert.title"
+              >
+            </div>
+
+            <p class="text-muted mt-3 mb-0" v-if="selectedCert.desc">
+              {{ selectedCert.desc }}
+            </p>
+          </div>
+
+          <div class="modal-footer">
+            <a
+              class="btn btn-primary"
+              :href="selectedCert.img"
+              target="_blank"
+              rel="noopener"
+              :aria-label="'Buka sertifikat ' + selectedCert.title + ' di tab baru'"
+            >
+              Buka di Tab Baru
+            </a>
+
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Tutup
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const { createApp } = Vue
+
+createApp({
+  data() {
+    return {
+      name: "Dhita Olivia",
+
+      description:
+        "Saya adalah mahasiswa Sistem Informasi yang aktif dan antusias dalam berbagai kegiatan akademik maupun non-akademik. Keterlibatan saya dalam organisasi dan kepanitiaan membantu saya mengasah kemampuan komunikasi, kerja sama tim, serta manajemen waktu secara efektif.",
+
+      softSkills: [
+        { name: "Komunikasi", level: 80 },
+        { name: "Kerja sama tim", level: 75 },
+        { name: "Manajemen waktu", level: 70 }
+      ],
+
+      experiences: [
+        {
+          title: "Organisasi Mahasiswa (INFORSA)",
+          role: "Staff Departemen Advocacy and Walfare",
+          year: "2024–2025"
+        },
+        {
+          title: "Rapat Kerja 2025",
+          role: "Divisi Acara",
+          year: "2025"
+        },
+        {
+          title: "Information System Competion (ISC)",
+          role: "Divisi Acara dan Humas",
+          year: "2025"
+        },
+        {
+          title: "APLIKASI 2025",
+          role: "Divisi Kesehatan dan Konsumsi",
+          year: "2025"
+        },
+        {
+          title: "INSEVENT 2025",
+          role: "Divisi Publikasi Dokumentasi Dekorasi",
+          year: "2025"
+        }
+      ],
+
+      selectedCert: {
+        title: "",
+        issuer: "",
+        year: "",
+        desc: "",
+        img: ""
+      },
+
+      certificates: [
+        {
+          title: "Panitia Rapat Kerja",
+          issuer: "RAKER",
+          year: "2025",
+          desc: "Anggota Divisi Acara dan Humas",
+          img: "images/certificates/raker.png"
+        },
+        {
+          title: "Panitia ISC",
+          issuer: "Information System Competition",
+          year: "2025",
+          desc: "Anggota Divisi Acara",
+          img: "images/certificates/isc.jpg"
+        },
+        {
+          title: "Panitia APLIKASI",
+          issuer: "APLIKASI",
+          year: "2025",
+          desc: "Anggota Divisi Keskom",
+          img: "images/certificates/aplikasi.jpg"
+        },
+        {
+          title: "Panitia Insevent",
+          issuer: "INSEVENT",
+          year: "2025",
+          desc: "Anggota Divisi PDD",
+          img: "images/certificates/insevent.jpg"
+        },
+        {
+          title: "Kepengurusan INFORSA",
+          issuer: "INFORSA",
+          year: "2025",
+          desc: "Anggota Departmen Advocacy and Walfare",
+          img: "images/certificates/kepengurusan.jpg"
+        }
+      ]
+    }
+  },
+
+  methods: {
+    openCert(cert) {
+      this.selectedCert = cert
+    }
+  }
+}).mount('#app')
+</script>
+
+</body>
+</html>
